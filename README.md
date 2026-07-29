@@ -13,7 +13,7 @@
   <li><b>Java Spring Boot</b> - Framework principal</li>
   <li><b>Spring Security</b> - Autenticação e autorização</li>
   <li><b>WebSocket</b> - Sincronização em tempo real</li>
-  <li><b>MySQL</b> - Banco de dados relacional</li>
+  <li><b>SQLite</b> - Banco de dados relacional</li>
   <li><b>JPA/Hibernate</b> - ORM e persistência de dados</li>
   <li><b>Maven</b> - Gerenciamento de dependências</li>
 </ul>
@@ -81,7 +81,7 @@
 <ul>
   <li>Java JDK 17+</li>
   <li>Flutter SDK</li>
-  <li>MySQL Server (ou outro banco, configure no application.properties)</li>
+  <li>SQLite (ou outro banco, configure no application.properties)</li>
 </ul>
 
 <p><b>Clone o repositório:</b></p>

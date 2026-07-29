@@ -88,11 +88,11 @@
 <pre>git clone https://github.com/RomarioSilva98/projeto-web1.git</pre>
 
 <p><b>Backend (Spring Boot)</b></p>
-<pre>cd back/projetowebI
+<pre>cd back
 mvn spring-boot:run</pre>
 
 <p><b>Frontend (Flutter)</b></p>
-<pre>cd front/projetoweb1
+<pre>cd front
 flutter pub get
 flutter run</pre>
 

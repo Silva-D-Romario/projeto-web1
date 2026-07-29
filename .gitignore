@@ -1,0 +1,47 @@
+# Regras gerais do repositório
+# Arquivos de sistema e IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Backend (Spring Boot / Java)
+back/target/
+back/build/
+back/.gradle/
+back/.idea/
+back/.vscode/
+back/.classpath
+back/.factorypath
+back/.project
+back/.settings/
+back/.springBeans
+back/.sts4-cache
+back/nbproject/private/
+back/nbbuild/
+back/dist/
+back/nbdist/
+back/.nb-gradle/
+back/src/main/resources/application.properties
+back/data/uploads/
+back/data/*.db
+back/data/*.db-journal
+
+# Frontend (Flutter / Dart)
+front/.dart_tool/
+front/.flutter-plugins
+front/.flutter-plugins-dependencies
+front/.packages
+front/.pub-cache/
+front/build/
+front/.idea/
+front/android/.gradle/
+front/android/app/.cxx/
+front/ios/Flutter/.last_build_id
+front/web/.dart_tool/
+front/windows/flutter/ephemeral/
+front/linux/flutter/ephemeral/
+front/macos/Flutter/ephemeral/

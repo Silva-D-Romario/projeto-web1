@@ -25,7 +25,6 @@ back/nbbuild/
 back/dist/
 back/nbdist/
 back/.nb-gradle/
-back/src/main/resources/application.properties
 back/data/uploads/
 back/data/*.db
 back/data/*.db-journal

@@ -1,0 +1,18 @@
+package com.projetowebI.config;
+
+import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.info.Info;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class OpenApiConfig {
+
+    @Bean
+    public OpenAPI songFlowOpenApi() {
+        return new OpenAPI().info(new Info()
+                .title("SongFlow API")
+                .description("API para gerenciamento de bandas, repertorios e musicas")
+                .version("1.0.0"));
+    }
+}

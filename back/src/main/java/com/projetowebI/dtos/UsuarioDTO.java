@@ -2,6 +2,7 @@ package com.projetowebI.dtos;
 
 import com.projetowebI.models.Banda;
 import com.projetowebI.models.Usuario;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -15,6 +16,7 @@ public class UsuarioDTO {
     private Integer idUsuario;
     private String nomeUsuario;
     private String email;
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String senha;
     private List<BandaDTO> bandas;
 

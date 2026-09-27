@@ -8,6 +8,7 @@ import 'package:projetoweb1/views/editar_usuario_page.dart';
 import 'package:projetoweb1/views/login_page.dart';
 import 'gerenciar_banda_page.dart';
 import 'package:stomp_dart_client/stomp_dart_client.dart';
+import 'package:projetoweb1/config/api_config.dart';
 
 class HomePage extends StatefulWidget {
   final int usuarioId;
@@ -37,7 +38,7 @@ class _HomePageState extends State<HomePage> {
     stompClient = StompClient(
       config: StompConfig.sockJS(
         url:
-            'http://localhost:8080/ws', 
+            '${ApiConfig.baseUrl}/ws',
         onConnect: (StompFrame frame) {
           stompClient!.subscribe(
             destination: '/topic/bandas',

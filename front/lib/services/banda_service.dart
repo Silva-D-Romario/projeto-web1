@@ -1,9 +1,10 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:projetoweb1/models/banda.dart';
+import 'package:projetoweb1/config/api_config.dart';
 
 class BandaService {
-  final String baseUrl = 'http://localhost:8080/banda';
+  final String baseUrl = '${ApiConfig.baseUrl}/banda';
 
   Future<List<Banda>> buscarBandasDoUsuario(int idUsuario) async {
     var url = Uri.parse('$baseUrl/usuario/$idUsuario');

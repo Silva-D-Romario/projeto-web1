@@ -1,9 +1,10 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:projetoweb1/models/usuario.dart';
+import 'package:projetoweb1/config/api_config.dart';
 class LoginService {
   Future<Usuario?> autenticar({required String email, required String senha}) async {
-    var url = Uri.parse('http://localhost:8080/login');
+    var url = Uri.parse('${ApiConfig.baseUrl}/login');
     var strJson = jsonEncode({'email': email, 'senha': senha});
 
     Map<String, String> headers = {
@@ -26,4 +27,3 @@ class LoginService {
     }
   }
 }
-

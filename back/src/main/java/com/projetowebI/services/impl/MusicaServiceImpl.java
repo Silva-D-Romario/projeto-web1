@@ -75,7 +75,7 @@ public class MusicaServiceImpl implements IMusicaService {
             }
             if (musica.getArquivoPdf() != null && !musica.getArquivoPdf().isEmpty()) {
                 if (!musica.getArquivoPdf().startsWith("http")) {
-                    existingMusica.setArquivoPdf("http://localhost:8080/arquivos/download/" + musica.getArquivoPdf());
+                    existingMusica.setArquivoPdf(fileStorageService.getPublicUrl(musica.getArquivoPdf()));
                 } else {
                     existingMusica.setArquivoPdf(musica.getArquivoPdf());
                 }

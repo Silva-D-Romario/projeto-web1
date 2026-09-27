@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'package:stomp_dart_client/stomp_dart_client.dart';
 import 'dart:html' as html;
 import 'package:projetoweb1/models/repertorio_musica.dart';
+import 'package:projetoweb1/config/api_config.dart';
 
 class ModoShowPage extends StatefulWidget {
   final List<RepertorioMusicas> musicas;
@@ -65,7 +66,7 @@ class _ModoShowPageState extends State<ModoShowPage> {
 void _connectWebSocket() {
   stompClient = StompClient(
     config: StompConfig(
-      url: 'ws://localhost:8080/ws/websocket',
+      url: '${ApiConfig.webSocketBaseUrl}/ws/websocket',
       onConnect: (StompFrame frame) {
         stompClient.subscribe(
           destination: '/topic/repertorio',

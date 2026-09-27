@@ -10,6 +10,7 @@ import 'home_page.dart';
 import 'gerenciar_repertorio_page.dart';
 import 'package:projetoweb1/views/login_page.dart';
 import 'package:stomp_dart_client/stomp_dart_client.dart';
+import 'package:projetoweb1/config/api_config.dart';
 
 class DetalhesBandaPage extends StatefulWidget {
   final Banda banda;
@@ -36,8 +37,7 @@ class _DetalhesBandaPageState extends State<DetalhesBandaPage> {
   void _conectarWebSocket() {
     _stompClient = StompClient(
       config: StompConfig(
-        url:
-            'ws://localhost:8080/ws/websocket', 
+        url: '${ApiConfig.webSocketBaseUrl}/ws/websocket',
         onConnect: (StompFrame frame) {
           print("Conectado ao WebSocket!");
 

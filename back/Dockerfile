@@ -10,5 +10,5 @@ WORKDIR /app
 COPY --from=build /workspace/target/*.jar app.jar
 RUN mkdir -p /app/data/uploads && chown -R songflow:songflow /app
 USER songflow
-EXPOSE 8080
+EXPOSE 18080
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]

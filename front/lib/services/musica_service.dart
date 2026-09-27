@@ -4,9 +4,10 @@ import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart'; // Para definir o tipo do arquivo
 import '../models/musica.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:projetoweb1/config/api_config.dart';
 
 class MusicaService {
-  final String baseUrl = "http://localhost:8080/musicas"; 
+  final String baseUrl = "${ApiConfig.baseUrl}/musicas";
 
   /// Faz o upload do arquivo e cria uma música com a URL retornada
   Future<bool> createMusicaComArquivo(String titulo, dynamic arquivo, int bandaId) async {

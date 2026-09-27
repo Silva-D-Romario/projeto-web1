@@ -1,8 +1,9 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:projetoweb1/models/usuario.dart';
+import 'package:projetoweb1/config/api_config.dart';
 class RegisterService {
-  final String baseUrl = "http://localhost:8080"; 
+  final String baseUrl = ApiConfig.baseUrl;
 
   Future<Usuario?> cadastrar({required String nome, required String email, required String senha}) async {
     var url = Uri.parse("$baseUrl/usuarios");

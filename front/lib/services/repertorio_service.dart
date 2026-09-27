@@ -5,9 +5,10 @@ import '../models/repertorio.dart';
 import '../models/banda.dart';
 import '../models/musica.dart';
 import '../models/repertorio_musica.dart';
+import 'package:projetoweb1/config/api_config.dart';
 
 class RepertorioService {
-  final String baseUrl = 'http://localhost:8080/repertorios';
+  final String baseUrl = '${ApiConfig.baseUrl}/repertorios';
 
   Future<bool> criarRepertorio(int idBanda, String nomeRepertorio) async {
   var url = Uri.parse('$baseUrl/criar/$idBanda');
@@ -116,7 +117,7 @@ Future<List<RepertorioMusicas>?> atualizarOrdemMusicas(
 
 
   Future<List<Musica>> buscarMusicas(String titulo, int idBanda) async {
-  var url = Uri.parse('http://localhost:8080/musicas/buscar?titulo=$titulo&idBanda=$idBanda');
+  var url = Uri.parse('${ApiConfig.baseUrl}/musicas/buscar?titulo=$titulo&idBanda=$idBanda');
   try {
     final response = await http.get(url);
     if (response.statusCode == 200) {
@@ -133,7 +134,7 @@ Future<List<RepertorioMusicas>?> atualizarOrdemMusicas(
 
 
 Future<Banda> buscarBanda(int idBanda) async {
-    final response = await http.get(Uri.parse("http://localhost:8080/banda/$idBanda"));
+    final response = await http.get(Uri.parse("${ApiConfig.baseUrl}/banda/$idBanda"));
 
     if (response.statusCode == 200) {
       return Banda.fromJson(json.decode(response.body));

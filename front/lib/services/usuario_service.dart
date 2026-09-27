@@ -1,9 +1,10 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:projetoweb1/models/usuario.dart';
+import 'package:projetoweb1/config/api_config.dart';
 
 class UsuarioService {
-  final String apiUrl = "http://localhost:8080/usuarios";
+  final String apiUrl = "${ApiConfig.baseUrl}/usuarios";
 
   Future<Usuario?> buscarUsuarioPorId(int usuarioId) async {
     final response = await http.get(Uri.parse("$apiUrl/$usuarioId"));

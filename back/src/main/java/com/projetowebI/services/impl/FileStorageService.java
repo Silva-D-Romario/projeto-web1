@@ -10,9 +10,13 @@ import java.nio.file.*;
 @Service
 public class FileStorageService {
     private final Path fileStorageLocation;
+    private final String publicBaseUrl;
 
-    public FileStorageService(@Value("${file.upload-dir}") String uploadDir) throws IOException {
+    public FileStorageService(
+            @Value("${file.upload-dir}") String uploadDir,
+            @Value("${app.public-base-url}") String publicBaseUrl) throws IOException {
         this.fileStorageLocation = resolveUploadDir(uploadDir);
+        this.publicBaseUrl = publicBaseUrl.replaceAll("/$", "");
         Files.createDirectories(fileStorageLocation);
     }
 
@@ -41,7 +45,11 @@ public class FileStorageService {
         Path targetLocation = fileStorageLocation.resolve(fileName);
         Files.copy(file.getInputStream(), targetLocation, StandardCopyOption.REPLACE_EXISTING);
 
-        return "http://localhost:8080/arquivos/download/" + fileName;
+        return getPublicUrl(fileName);
+    }
+
+    public String getPublicUrl(String fileName) {
+        return publicBaseUrl + "/arquivos/download/" + fileName;
     }
 
     public Path getFilePath(String fileUrl) {

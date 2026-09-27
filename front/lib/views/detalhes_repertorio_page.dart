@@ -13,6 +13,7 @@ import 'dart:convert';
 import 'package:projetoweb1/services/banda_service.dart';
 import 'package:stomp_dart_client/stomp_dart_client.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
+import 'package:projetoweb1/config/api_config.dart';
 
 class DetalhesRepertorioPage extends StatefulWidget {
   final Repertorio repertorio;
@@ -51,7 +52,7 @@ class _DetalhesRepertorioPageState extends State<DetalhesRepertorioPage> {
  void _conectarWebSocket() {
   _stompClient = StompClient(
     config: StompConfig(
-      url: 'ws://localhost:8080/ws/websocket',
+      url: '${ApiConfig.webSocketBaseUrl}/ws/websocket',
       onConnect: (StompFrame frame) {
         _stompClient?.subscribe(
           destination: '/topic/repertorio-atualizar/${widget.repertorio.idRepertorio}',

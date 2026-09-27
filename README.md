@@ -28,9 +28,9 @@ Na raiz do projeto:
 docker compose up --build
 ```
 
-A API fica em `http://localhost:8080`. A documentacao fica em `http://localhost:8080/swagger-ui.html` e o health check em `http://localhost:8080/actuator/health`.
+A API fica em `http://localhost:18080`. A documentacao fica em `http://localhost:18080/swagger-ui.html` e o health check em `http://localhost:18080/actuator/health`.
 
-Se a porta 8080 estiver ocupada, use outra porta com `API_PORT=18080 docker compose up --build`.
+Para usar outra porta, execute `API_PORT=19000 docker compose up --build` e informe a mesma URL ao Flutter com `--dart-define`.
 
 ## Executar o backend localmente
 
@@ -51,6 +51,22 @@ mvn verify
 ```
 
 O pipeline executa os testes e valida a construcao da imagem Docker em cada push e pull request.
+
+## Executar o frontend
+
+Com os containers em execucao, abra outro terminal:
+
+```bash
+cd front
+flutter pub get
+flutter run -d chrome
+```
+
+Para apontar para outra URL da API:
+
+```bash
+flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:19000
+```
 
 ## Estrutura
 

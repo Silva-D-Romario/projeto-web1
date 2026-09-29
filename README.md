@@ -20,6 +20,21 @@ Aplicacao para organizar bandas, integrantes, musicas e repertorios. O projeto c
 - criacao e ordenacao de repertorios
 - comunicacao em tempo real por WebSocket
 
+## Arquitetura
+
+O backend segue separacao em controllers, services, repositories e entidades JPA. No ambiente local, utiliza SQLite para reduzir a configuracao inicial; o perfil `postgres` usa PostgreSQL e Flyway. O aplicativo Flutter consome a API REST e recebe atualizacoes em tempo real por WebSocket.
+
+## Principais recursos da API
+
+| Rota | Funcao |
+|---|---|
+| `/login` | autenticacao de usuarios |
+| `/usuarios` | cadastro e gerenciamento de usuarios |
+| `/banda` | bandas e integrantes |
+| `/musicas` | musicas e arquivos PDF |
+| `/repertorios` | criacao e ordenacao de repertorios |
+| `/arquivos` | upload e download de arquivos |
+
 ## Executar com Docker
 
 Na raiz do projeto:
